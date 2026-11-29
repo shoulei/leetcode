@@ -89,4 +89,29 @@ class PalindromePartitioningII {
 
         return cut
     }
+
+    fun minCut_(s: String): Int {
+        val length = s.length
+        if (length <= 1)
+            return 0
+
+        val dp = IntArray(length + 1) { it - 1 }
+        fun expend(left: Int, right: Int) {
+            var l = left
+            var r = right
+            while (l >= 0 && r < length && s[l] == s[r]) {
+                dp[r + 1] = minOf(dp[r + 1], dp[l] + 1)
+                l--
+                r++
+            }
+        }
+
+        for (i in 0 until length) {
+            expend(i, i)
+            expend(i, i + 1)
+        }
+
+        return dp[length]
+    }
+
 }
