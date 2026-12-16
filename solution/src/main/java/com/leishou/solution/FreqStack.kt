@@ -18,7 +18,7 @@ import kotlin.jvm.Throws
  */
 class FreqStack() {
     // this key can be save to: countToBucket[1]...countToBucket[count] buckets
-    private val keyToCount= HashMap<Int, Int>()
+    private val keyToCount = HashMap<Int, Int>()
     private val countToBucket = ArrayList<Bucket>()
     fun push(`val`: Int) {
         val count = keyToCount[`val`]
@@ -27,7 +27,7 @@ class FreqStack() {
             countToBucket.add(Bucket(countToBucket.size + 1))
         }
 
-        val bucket = countToBucket[newCount - 1]!!
+        val bucket = countToBucket[newCount - 1]
         bucket.data.push(`val`)
         keyToCount[`val`] = newCount
     }
@@ -53,7 +53,7 @@ class FreqStack() {
     }
 
     class Bucket(val count: Int) {
-        val data = Stack(64)
+        val data = Stack(8)
     }
 
     class Stack(initialCapacity: Int) {
